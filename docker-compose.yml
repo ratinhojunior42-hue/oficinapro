@@ -1,0 +1,43 @@
+# =============================================================================
+# docker-compose.yml — Supabase local para OficinaPRO
+# =============================================================================
+# Como usar:
+#   1. Instale o Supabase CLI: https://supabase.com/docs/guides/cli
+#   2. Em um projeto de exemplo, rode: supabase init
+#   3. Copie a pasta `supabase/` deste repo para o seu projeto
+#   4. Rode: supabase start
+#   5. As migrations e o seed serão aplicados automaticamente.
+#
+# Este docker-compose é uma alternativa "pura Docker" para rodar apenas o
+# stack do Supabase local (Postgres + GoTrue + PostgREST + Realtime +
+# Storage + Studio + Edge Runtime + Analytic + Inbucket) sem o CLI.
+# Use-o caso prefira controlar tudo via Docker.
+# =============================================================================
+
+version: "3.8"
+
+services:
+  db:
+    image: postgres:15
+    restart: unless-stopped
+    environment:
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_USER: postgres
+      POSTGRES_DB: postgres
+    ports:
+      - "54322:5432"
+    volumes:
+      - supabase_db_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Observação: este docker-compose cobre apenas o Postgres para você poder
+  # testar migrations + RLS. Para subir o stack completo (Auth, REST, etc.),
+  # recomendamos usar o Supabase CLI (`supabase start`) que é a abordagem
+  # oficial e mantida.
+
+volumes:
+  supabase_db_data:

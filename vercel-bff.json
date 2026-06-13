@@ -1,0 +1,8 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "buildCommand": "npm install && npm run build -w @oficinapro/bff",
+  "outputDirectory": "apps/bff/dist",
+  "rewrites": [
+    { "source": "/(.*)", "destination": "/server.js" }
+  ]
+}

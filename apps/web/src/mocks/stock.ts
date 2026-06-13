@@ -1,0 +1,21 @@
+import type { StockItem } from '@/types/domain';
+import { recomputeStock } from './_stock-helpers';
+
+const daysAgo = (n: number) => new Date(Date.now() - n * 86400000).toISOString();
+
+const baseStock: StockItem[] = [
+  { id: 's1', code: 'OLE-5W30-1L', name: 'Oleo Motor 5W30 Sintetico (1L)', category: 'Lubrificantes', unit: 'un', quantity: 28, minQuantity: 15, costPrice: 32.5, salePrice: 58.0, supplier: 'Petrobras Distribuidora', location: 'Prateleira A1', margin: 0, avgDailyConsumption: 2.5, needsReplenishment: false, createdAt: daysAgo(300), updatedAt: daysAgo(2) },
+  { id: 's2', code: 'FIL-AR-TXC', name: 'Filtro de Ar - Corolla 2019+', category: 'Filtros', unit: 'un', quantity: 6, minQuantity: 8, costPrice: 22.0, salePrice: 48.0, supplier: 'Fram', location: 'Prateleira B2', margin: 0, avgDailyConsumption: 0.6, needsReplenishment: false, createdAt: daysAgo(250), updatedAt: daysAgo(10) },
+  { id: 's3', code: 'FIL-OLE-TXC', name: 'Filtro de Oleo - Corolla 2019+', category: 'Filtros', unit: 'un', quantity: 4, minQuantity: 10, costPrice: 14.0, salePrice: 32.0, supplier: 'Fram', location: 'Prateleira B2', margin: 0, avgDailyConsumption: 0.8, needsReplenishment: false, createdAt: daysAgo(250), updatedAt: daysAgo(3) },
+  { id: 's4', code: 'PAS-FRE-CIV', name: 'Pastilha Freio Dianteira - Civic 2017+', category: 'Freios', unit: 'jogo', quantity: 2, minQuantity: 4, costPrice: 95.0, salePrice: 220.0, supplier: 'Cobreq', location: 'Prateleira C1', margin: 0, avgDailyConsumption: 0.3, needsReplenishment: false, createdAt: daysAgo(180), updatedAt: daysAgo(7) },
+  { id: 's5', code: 'DIS-FRE-CIV', name: 'Disco Freio - Civic 2017+', category: 'Freios', unit: 'un', quantity: 8, minQuantity: 4, costPrice: 145.0, salePrice: 310.0, supplier: 'Fremax', location: 'Prateleira C2', margin: 0, avgDailyConsumption: 0.2, needsReplenishment: false, createdAt: daysAgo(180), updatedAt: daysAgo(20) },
+  { id: 's6', code: 'COR-DEN-GOL', name: 'Correia Dentada - Gol/Polo 1.0', category: 'Motor', unit: 'un', quantity: 5, minQuantity: 3, costPrice: 78.0, salePrice: 180.0, supplier: 'Continental', location: 'Prateleira D1', margin: 0, avgDailyConsumption: 0.1, needsReplenishment: false, createdAt: daysAgo(150), updatedAt: daysAgo(15) },
+  { id: 's7', code: 'VEL-IGI-NV1', name: 'Vela Ignicao - Nivus 1.0 TSI', category: 'Ignicao', unit: 'un', quantity: 12, minQuantity: 6, costPrice: 28.0, salePrice: 65.0, supplier: 'NGK', location: 'Prateleira E1', margin: 0, avgDailyConsumption: 0.4, needsReplenishment: false, createdAt: daysAgo(120), updatedAt: daysAgo(8) },
+  { id: 's8', code: 'PNE-AR-175', name: 'Pneu Aro 17 175/65', category: 'Pneus', unit: 'un', quantity: 1, minQuantity: 4, costPrice: 380.0, salePrice: 590.0, supplier: 'Pirelli', location: 'Estoque Pneus', margin: 0, avgDailyConsumption: 0.2, needsReplenishment: false, createdAt: daysAgo(90), updatedAt: daysAgo(1) },
+  { id: 's9', code: 'BAT-60AH', name: 'Bateria 60Ah Moura', category: 'Eletrica', unit: 'un', quantity: 3, minQuantity: 2, costPrice: 320.0, salePrice: 540.0, supplier: 'Moura', location: 'Prateleira F1', margin: 0, avgDailyConsumption: 0.1, needsReplenishment: false, createdAt: daysAgo(200), updatedAt: daysAgo(12) },
+  { id: 's10', code: 'OLE-FRE-DOT4', name: 'Oleo de Freio DOT4 500ml', category: 'Lubrificantes', unit: 'un', quantity: 14, minQuantity: 6, costPrice: 18.0, salePrice: 42.0, supplier: 'Bosch', location: 'Prateleira A2', margin: 0, avgDailyConsumption: 0.3, needsReplenishment: false, createdAt: daysAgo(140), updatedAt: daysAgo(5) },
+  { id: 's11', code: 'LIQ-ARREF-1L', name: 'Liquido Arrefecimento 1L', category: 'Lubrificantes', unit: 'un', quantity: 18, minQuantity: 8, costPrice: 22.0, salePrice: 48.0, supplier: 'Petrobras', location: 'Prateleira A3', margin: 0, avgDailyConsumption: 0.4, needsReplenishment: false, createdAt: daysAgo(160), updatedAt: daysAgo(4) },
+  { id: 's12', code: 'WIPER-22', name: 'Palheta Limpador 22"', category: 'Acessorios', unit: 'un', quantity: 7, minQuantity: 5, costPrice: 24.0, salePrice: 58.0, supplier: 'Bosch', location: 'Prateleira G1', margin: 0, avgDailyConsumption: 0.1, needsReplenishment: false, createdAt: daysAgo(80), updatedAt: daysAgo(9) },
+];
+
+export const seedStock: StockItem[] = recomputeStock(baseStock);

@@ -1,0 +1,56 @@
+{
+  "name": "oficinapro",
+  "version": "0.1.0",
+  "private": true,
+  "description": "OficinaPRO + MecânicoOS — ecossistema de gestão e automação para pequenas oficinas mecânicas (Brasil).",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=20.0.0",
+    "npm": ">=10.0.0"
+  },
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "npm-run-all --parallel dev:*",
+    "dev:web": "npm --workspace=@oficinapro/web run dev",
+    "dev:bff": "npm --workspace=@oficinapro/bff run dev",
+    "build": "npm-run-all build:shared build:web build:bff",
+    "build:shared": "npm --workspace=@oficinapro/shared-types run build",
+    "build:web": "npm --workspace=@oficinapro/web run build",
+    "build:bff": "npm --workspace=@oficinapro/bff run build",
+    "lint": "eslint \"**/*.{ts,tsx}\" --max-warnings 0",
+    "lint:web": "eslint \"apps/web/src/**/*.{ts,tsx}\" --max-warnings 0",
+    "lint:bff": "eslint \"apps/bff/src/**/*.ts\" --max-warnings 0",
+    "lint:shared": "eslint \"packages/shared-types/src/**/*.ts\" --max-warnings 0",
+    "typecheck": "npm-run-all --parallel typecheck:*",
+    "typecheck:web": "npm --workspace=@oficinapro/web run typecheck",
+    "typecheck:bff": "npm --workspace=@oficinapro/bff run typecheck",
+    "typecheck:shared": "npm --workspace=@oficinapro/shared-types run typecheck",
+    "test": "npm-run-all --parallel test:*",
+    "test:web": "npm --workspace=@oficinapro/web run test",
+    "test:bff": "npm --workspace=@oficinapro/bff run test",
+    "test:shared": "npm --workspace=@oficinapro/shared-types run test",
+    "db:reset": "bash scripts/db-reset.sh",
+    "db:push": "bash scripts/db-push.sh",
+    "clean": "rm -rf node_modules apps/*/node_modules packages/*/node_modules apps/*/dist packages/*/dist",
+    "format": "prettier --write \"**/*.{ts,tsx,js,jsx,json,md,yml,yaml}\"",
+    "prepare": "husky install || true"
+  },
+  "devDependencies": {
+    "@typescript-eslint/eslint-plugin": "^8.61.0",
+    "@typescript-eslint/parser": "^8.61.0",
+    "dotenv": "^17.4.2",
+    "eslint": "^9.39.4",
+    "husky": "^9.1.7",
+    "npm-run-all": "^4.1.5",
+    "pg": "^8.21.0",
+    "prettier": "^3.4.2",
+    "typescript": "^5.6.3"
+  },
+  "dependencies": {
+    "jose": "^6.2.3"
+  }
+}
